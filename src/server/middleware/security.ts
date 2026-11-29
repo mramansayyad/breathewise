@@ -22,6 +22,7 @@ export function configureSecurityMiddleware(): RequestHandler {
       preload: true,
     },
     noSniff: true,
+    frameguard: { action: "deny" },
     referrerPolicy: { policy: "strict-origin-when-cross-origin" },
     crossOriginEmbedderPolicy: false,
     crossOriginOpenerPolicy: { policy: "same-origin" },

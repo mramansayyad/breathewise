@@ -56,8 +56,9 @@ export function createApp(): Express {
   // 16 KB strict JSON payload limit (§9 Security)
   app.use(express.json({ limit: "16kb" }));
 
-  // Root health endpoint
+  // Root and API health endpoints
   app.use("/health", healthRouter);
+  app.use("/api/health", healthRouter);
 
   // API Routes with rate limits and no-cache policies
   app.use("/api", apiNoCacheMiddleware);
