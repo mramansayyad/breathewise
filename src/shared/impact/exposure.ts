@@ -20,9 +20,7 @@ export interface IndoorConcentrationParams {
  * - V = room volume (m³)
  * - C_out = ambient outdoor PM2.5 concentration (µg/m³)
  */
-export function calculateSteadyStateIndoorConcentration(
-  params: IndoorConcentrationParams
-): number {
+export function calculateSteadyStateIndoorConcentration(params: IndoorConcentrationParams): number {
   const { cOut, cadrM3h = 0, roomVolumeM3, windowsOpen = false } = params;
 
   if (roomVolumeM3 <= 0 || cOut <= 0) {
@@ -125,15 +123,13 @@ export function calculateDailyInhaledDose(
     windowsOpen: false,
   });
 
-  const mitigatedCommuteExposure = (cOut * commuteRatio) * 0.05; // N95 mask filters 95%
+  const mitigatedCommuteExposure = cOut * commuteRatio * 0.05; // N95 mask filters 95%
   const mitigatedDose =
     purifiedIndoor * sleepHours * restingRate +
     unpurifiedIndoor * 0.8 * dayIndoorHours * restingRate +
     mitigatedCommuteExposure * commuteHours * activeRate;
 
-  const reductionPct = Math.round(
-    ((unmitigatedDose - mitigatedDose) / unmitigatedDose) * 100
-  );
+  const reductionPct = Math.round(((unmitigatedDose - mitigatedDose) / unmitigatedDose) * 100);
 
   return {
     unmitigatedDoseUg: Math.round(unmitigatedDose),

@@ -9,10 +9,7 @@ import type { ActionItem, AirSnapshot, HouseholdProfile } from "../types.js";
  * - Eliminating indoor source pollution (incense, mosquito coils, indoor smoking).
  * - Myth-busting (e.g. houseplants don't clean air, Cummings & Waring 2020).
  */
-export function generateIndoorHacks(
-  air: AirSnapshot,
-  profile: HouseholdProfile
-): ActionItem[] {
+export function generateIndoorHacks(air: AirSnapshot, profile: HouseholdProfile): ActionItem[] {
   const items: ActionItem[] = [];
   const roomVolume = profile.home.bedroomAreaM2 * profile.home.ceilingM;
   const pm25 = air.current.pollutants.pm25;

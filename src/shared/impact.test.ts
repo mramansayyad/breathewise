@@ -4,10 +4,7 @@ import {
   calculateIndoorExposureReductionPct,
   calculateDailyInhaledDose,
 } from "./impact/exposure.js";
-import {
-  calculateCommuteSavings,
-  simulateImpactWhatIf,
-} from "./impact/emissions.js";
+import { calculateCommuteSavings, simulateImpactWhatIf } from "./impact/emissions.js";
 import { IMPACT_FACTORS } from "./impact/factors.js";
 import type { AirSnapshot, HouseholdProfile } from "./types.js";
 
@@ -37,12 +34,8 @@ describe("Impact & Scientific Exposure Physics", () => {
     });
 
     it("handles zero or negative inputs safely", () => {
-      expect(
-        calculateSteadyStateIndoorConcentration({ cOut: 0, roomVolumeM3: 45 })
-      ).toBe(0);
-      expect(
-        calculateSteadyStateIndoorConcentration({ cOut: 100, roomVolumeM3: 0 })
-      ).toBe(0);
+      expect(calculateSteadyStateIndoorConcentration({ cOut: 0, roomVolumeM3: 45 })).toBe(0);
+      expect(calculateSteadyStateIndoorConcentration({ cOut: 100, roomVolumeM3: 0 })).toBe(0);
       expect(calculateIndoorExposureReductionPct(0, 200, 45)).toBe(0);
       expect(calculateIndoorExposureReductionPct(100, 0, 45)).toBe(0);
     });

@@ -1,9 +1,4 @@
-import type {
-  AssistantPlan,
-  AirSnapshot,
-  HouseholdProfile,
-  AiPlanNarrative,
-} from "./types.js";
+import type { AssistantPlan, AirSnapshot, HouseholdProfile, AiPlanNarrative } from "./types.js";
 
 export interface GroundingCheckResult {
   grounded: boolean;
@@ -163,11 +158,14 @@ export function generateDeterministicNarrative(
   if (language === "hi") {
     return {
       summary: `आज आपके क्षेत्र में वायु गुणवत्ता ${category} है (AQI: ${aqi}, PM2.5: ${pm25} µg/m³)। आपके परिवार की जोखिम श्रेणी '${plan.risk.label}' है। कृपया नीचे दी गई मुख्य सावधानियों का पालन करें।`,
-      cards: plan.routine.concat(plan.indoorHacks, plan.alternatives).slice(0, 5).map((item) => ({
-        ruleId: item.ruleId,
-        headline: item.title,
-        explanation: item.description,
-      })),
+      cards: plan.routine
+        .concat(plan.indoorHacks, plan.alternatives)
+        .slice(0, 5)
+        .map((item) => ({
+          ruleId: item.ruleId,
+          headline: item.title,
+          explanation: item.description,
+        })),
       encouragement:
         "छोटे और सटीक सुरक्षा उपाय आपके परिवार के फेफड़ों को गंभीर स्मॉग से बचा सकते हैं। सुरक्षित रहें और स्वस्थ रहें!",
     };
@@ -175,11 +173,14 @@ export function generateDeterministicNarrative(
 
   return {
     summary: `Today's air quality is in the ${category} band (AQI: ${aqi}, PM2.5: ${pm25} µg/m³). Your household risk score is ${plan.risk.score}/100 (${plan.risk.label}). Following targeted actions today reduces your family's PM2.5 exposure by ~${plan.impacts.pm25ExposureReductionPct}%.`,
-    cards: plan.routine.concat(plan.indoorHacks, plan.alternatives).slice(0, 5).map((item) => ({
-      ruleId: item.ruleId,
-      headline: item.title,
-      explanation: item.description,
-    })),
+    cards: plan.routine
+      .concat(plan.indoorHacks, plan.alternatives)
+      .slice(0, 5)
+      .map((item) => ({
+        ruleId: item.ruleId,
+        headline: item.title,
+        explanation: item.description,
+      })),
     encouragement:
       "Every small action you take today protects your family's health and reduces collective urban pollution. You've got this!",
   };

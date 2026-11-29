@@ -8,13 +8,13 @@ import type { ActionItem, AirSnapshot, HouseholdProfile } from "../types.js";
  * - Protecting school-age children and toddlers during high-smog mornings.
  * - Timed short purge-ventilation during the daily cleanest window.
  */
-export function generateDailyRoutine(
-  air: AirSnapshot,
-  profile: HouseholdProfile
-): ActionItem[] {
+export function generateDailyRoutine(air: AirSnapshot, profile: HouseholdProfile): ActionItem[] {
   const items: ActionItem[] = [];
   const pm25 = air.current.pollutants.pm25;
-  const isPoorPlus = pm25 > 90 || air.current.category.toLowerCase().includes("poor") || air.current.category.toLowerCase().includes("severe");
+  const isPoorPlus =
+    pm25 > 90 ||
+    air.current.category.toLowerCase().includes("poor") ||
+    air.current.category.toLowerCase().includes("severe");
   const isSevere = pm25 > 250;
 
   // 1. Certified Respirator Masking (Rule 7)
@@ -85,10 +85,7 @@ export function generateDailyRoutine(
       pillar: "P1",
       title: "Limit Children's Outdoor Recess & Morning Play",
       description: `Children breathe 50% more air per kilogram of body weight than adults and their developing alveolar tissue is particularly susceptible to ozone and soot damage. Ensure your ${totalKids} child(ren) do not participate in vigorous outdoor sports, physical education, or open playground games during high smog mornings.`,
-      triggers: [
-        `${totalKids} child(ren) in household`,
-        `Smog intensity: ${air.current.category}`,
-      ],
+      triggers: [`${totalKids} child(ren) in household`, `Smog intensity: ${air.current.category}`],
       priority: isPoorPlus ? "critical" : "high",
       effort: "low",
       costBand: "free",
@@ -119,10 +116,7 @@ export function generateDailyRoutine(
       title: "Conduct 15-Minute Purge Ventilation in Cleanest Window",
       description:
         "Open opposing windows for a brief 10–15 minute flush during the cleanest mid-afternoon window (between 13:00 and 15:30) to vent accumulated indoor carbon dioxide (CO₂) and cooking VOCs, then seal the room and power the purifier to high.",
-      triggers: [
-        `Moderate outdoor PM2.5 (${pm25} µg/m³)`,
-        "Need for fresh oxygen and CO₂ purge",
-      ],
+      triggers: [`Moderate outdoor PM2.5 (${pm25} µg/m³)`, "Need for fresh oxygen and CO₂ purge"],
       priority: "medium",
       effort: "low",
       costBand: "free",

@@ -7,10 +7,7 @@ import type { AirSnapshot, HouseholdProfile, SafetyAlert } from "../types.js";
  * - Acute health warnings for respiratory / cardiovascular conditions on Poor, Very Poor, and Severe days.
  * Strictly non-diagnostic; always emphasizes emergency medical attention when red-flag symptoms arise.
  */
-export function generateSafetyAlerts(
-  air: AirSnapshot,
-  profile: HouseholdProfile
-): SafetyAlert[] {
+export function generateSafetyAlerts(air: AirSnapshot, profile: HouseholdProfile): SafetyAlert[] {
   const alerts: SafetyAlert[] = [];
 
   // 1. Carbon Monoxide Poisoning Danger (Rule 5 & Rule 4)

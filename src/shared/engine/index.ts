@@ -45,8 +45,7 @@ export function generateAssistantPlan(context: UserContext): AssistantPlan {
   const impacts = simulateImpactWhatIf(profile, air, {
     metroDaysPerWeek: profile.commute.daysPerWeek > 0 ? profile.commute.daysPerWeek : 5,
     purifierHoursPerDay: profile.home.purifier ? 12 : 8,
-    heatingFuelSwap:
-      profile.heating.mode === "coal-or-wood" || profile.heating.mode === "kerosene",
+    heatingFuelSwap: profile.heating.mode === "coal-or-wood" || profile.heating.mode === "kerosene",
   });
 
   return {

@@ -132,17 +132,55 @@ describe("Decision Engine Modules", () => {
     it("evaluates intermediate categories: Satisfactory, Moderate, Poor", () => {
       const p = createMockProfile();
 
-      const satAir = createMockAir({ current: { aqi: 80, category: "Satisfactory", indexName: "NAQI", dominantPollutant: "pm25", pollutants: { pm25: 45, pm10: 70 } } });
-      expect(calculatePersonalRisk(satAir, p).triggers.some((t) => t.includes("Satisfactory"))).toBe(true);
+      const satAir = createMockAir({
+        current: {
+          aqi: 80,
+          category: "Satisfactory",
+          indexName: "NAQI",
+          dominantPollutant: "pm25",
+          pollutants: { pm25: 45, pm10: 70 },
+        },
+      });
+      expect(
+        calculatePersonalRisk(satAir, p).triggers.some((t) => t.includes("Satisfactory"))
+      ).toBe(true);
 
-      const modAir = createMockAir({ current: { aqi: 150, category: "Moderate", indexName: "NAQI", dominantPollutant: "pm25", pollutants: { pm25: 75, pm10: 120 } } });
-      expect(calculatePersonalRisk(modAir, p).triggers.some((t) => t.includes("Moderate"))).toBe(true);
+      const modAir = createMockAir({
+        current: {
+          aqi: 150,
+          category: "Moderate",
+          indexName: "NAQI",
+          dominantPollutant: "pm25",
+          pollutants: { pm25: 75, pm10: 120 },
+        },
+      });
+      expect(calculatePersonalRisk(modAir, p).triggers.some((t) => t.includes("Moderate"))).toBe(
+        true
+      );
 
-      const poorAir = createMockAir({ current: { aqi: 250, category: "Poor", indexName: "NAQI", dominantPollutant: "pm25", pollutants: { pm25: 110, pm10: 170 } } });
+      const poorAir = createMockAir({
+        current: {
+          aqi: 250,
+          category: "Poor",
+          indexName: "NAQI",
+          dominantPollutant: "pm25",
+          pollutants: { pm25: 110, pm10: 170 },
+        },
+      });
       expect(calculatePersonalRisk(poorAir, p).triggers.some((t) => t.includes("Poor"))).toBe(true);
 
-      const veryPoorAir = createMockAir({ current: { aqi: 350, category: "Very Poor", indexName: "NAQI", dominantPollutant: "pm25", pollutants: { pm25: 180, pm10: 250 } } });
-      expect(calculatePersonalRisk(veryPoorAir, p).triggers.some((t) => t.includes("Very Poor"))).toBe(true);
+      const veryPoorAir = createMockAir({
+        current: {
+          aqi: 350,
+          category: "Very Poor",
+          indexName: "NAQI",
+          dominantPollutant: "pm25",
+          pollutants: { pm25: 180, pm10: 250 },
+        },
+      });
+      expect(
+        calculatePersonalRisk(veryPoorAir, p).triggers.some((t) => t.includes("Very Poor"))
+      ).toBe(true);
     });
 
     it("evaluates walk, cycle, and cardiovascular sensitivity risk factors", () => {
@@ -159,7 +197,9 @@ describe("Decision Engine Modules", () => {
 
     it("elevates score when vulnerable members (under-5, senior, respiratory) are present", () => {
       const air = createMockAir();
-      const baseProfile = createMockProfile({ commute: { mode: "metro", kmOneWay: 5, daysPerWeek: 5, canWfh: false } });
+      const baseProfile = createMockProfile({
+        commute: { mode: "metro", kmOneWay: 5, daysPerWeek: 5, canWfh: false },
+      });
       const baseRisk = calculatePersonalRisk(air, baseProfile);
 
       const vulnerableProfile = createMockProfile({
@@ -177,8 +217,12 @@ describe("Decision Engine Modules", () => {
 
     it("factors in commute exposure mode (two-wheeler vs wfh)", () => {
       const air = createMockAir();
-      const twoWheelerProfile = createMockProfile({ commute: { mode: "two-wheeler", kmOneWay: 12, daysPerWeek: 5, canWfh: false } });
-      const wfhProfile = createMockProfile({ commute: { mode: "wfh", kmOneWay: 0, daysPerWeek: 0, canWfh: true } });
+      const twoWheelerProfile = createMockProfile({
+        commute: { mode: "two-wheeler", kmOneWay: 12, daysPerWeek: 5, canWfh: false },
+      });
+      const wfhProfile = createMockProfile({
+        commute: { mode: "wfh", kmOneWay: 0, daysPerWeek: 0, canWfh: true },
+      });
 
       const twoWheelerRisk = calculatePersonalRisk(air, twoWheelerProfile);
       const wfhRisk = calculatePersonalRisk(air, wfhProfile);
@@ -311,7 +355,15 @@ describe("Decision Engine Modules", () => {
       expect(cardiacAlerts.some((a) => a.title.includes("cardiovascular condition"))).toBe(true);
 
       // Clean day branch (no alert fired)
-      const cleanAir = createMockAir({ current: { aqi: 20, category: "Good", indexName: "NAQI", dominantPollutant: "pm25", pollutants: { pm25: 10, pm10: 20 } } });
+      const cleanAir = createMockAir({
+        current: {
+          aqi: 20,
+          category: "Good",
+          indexName: "NAQI",
+          dominantPollutant: "pm25",
+          pollutants: { pm25: 10, pm10: 20 },
+        },
+      });
       const cleanAlerts = generateSafetyAlerts(cleanAir, sensitiveProfile);
       expect(cleanAlerts.some((a) => a.id === "alert-health-watch")).toBe(false);
     });
@@ -334,19 +386,28 @@ describe("Decision Engine Modules", () => {
       const air = createMockAir();
       // Room = 30m2 * 3m = 90m3. CADR = 150. ACH = 150/90 = 1.7 ACH
       const profile = createMockProfile({
-        home: { purifier: { cadrM3h: 150 }, bedroomAreaM2: 30, ceilingM: 3, windowsSealable: false },
+        home: {
+          purifier: { cadrM3h: 150 },
+          bedroomAreaM2: 30,
+          ceilingM: 3,
+          windowsSealable: false,
+        },
       });
 
       const hacks = generateIndoorHacks(air, profile);
       const undersized = hacks.find((h) => h.ruleId === "indoor-purifier-undersized");
       expect(undersized).toBeDefined();
       expect(undersized?.title).toContain("Boost Air Changes");
-      expect(hacks.some((h) => h.triggers.some((t) => t.includes("High infiltration risk")))).toBe(true);
+      expect(hacks.some((h) => h.triggers.some((t) => t.includes("High infiltration risk")))).toBe(
+        true
+      );
     });
 
     it("triggers incense and coil elimination hack when habits indicate usage", () => {
       const air = createMockAir();
-      const incenseProfile = createMockProfile({ habits: { outdoorExercise: "none", incenseOrCoils: true, indoorSmoking: false } });
+      const incenseProfile = createMockProfile({
+        habits: { outdoorExercise: "none", incenseOrCoils: true, indoorSmoking: false },
+      });
       const hacks = generateIndoorHacks(air, incenseProfile);
       const incenseHack = hacks.find((h) => h.ruleId === "indoor-skip-incense-coils");
       expect(incenseHack).toBeDefined();
@@ -355,7 +416,9 @@ describe("Decision Engine Modules", () => {
 
     it("recommends DIY Corsi-Rosenthal box fan when no purifier is present", () => {
       const air = createMockAir();
-      const profile = createMockProfile({ home: { bedroomAreaM2: 15, ceilingM: 3, windowsSealable: true } });
+      const profile = createMockProfile({
+        home: { bedroomAreaM2: 15, ceilingM: 3, windowsSealable: true },
+      });
 
       const hacks = generateIndoorHacks(air, profile);
       const diyHack = hacks.find((h) => h.ruleId === "indoor-diy-box-fan");
@@ -372,7 +435,9 @@ describe("Decision Engine Modules", () => {
       const routine = generateDailyRoutine(air, profileWithToddler);
       const maskItem = routine.find((r) => r.ruleId === "routine-n95-masking-family");
       expect(maskItem).toBeDefined();
-      expect(maskItem?.description).toContain("respirators are not medically certified for toddlers");
+      expect(maskItem?.description).toContain(
+        "respirators are not medically certified for toddlers"
+      );
     });
 
     it("advises standard N95 masking when only adults are in the household", () => {
@@ -387,7 +452,9 @@ describe("Decision Engine Modules", () => {
 
     it("recommends shifting morning exercise due to winter temperature inversion", () => {
       const air = createMockAir();
-      const runnerProfile = createMockProfile({ habits: { outdoorExercise: "morning", incenseOrCoils: false, indoorSmoking: false } });
+      const runnerProfile = createMockProfile({
+        habits: { outdoorExercise: "morning", incenseOrCoils: false, indoorSmoking: false },
+      });
 
       const routine = generateDailyRoutine(air, runnerProfile);
       const exerciseItem = routine.find((r) => r.ruleId === "routine-shift-exercise");
@@ -396,12 +463,28 @@ describe("Decision Engine Modules", () => {
     });
 
     it("evaluates purge ventilation recommendation on moderate vs severe days", () => {
-      const severeAir = createMockAir({ current: { aqi: 450, category: "Severe", indexName: "NAQI", dominantPollutant: "pm25", pollutants: { pm25: 350, pm10: 450 } } });
+      const severeAir = createMockAir({
+        current: {
+          aqi: 450,
+          category: "Severe",
+          indexName: "NAQI",
+          dominantPollutant: "pm25",
+          pollutants: { pm25: 350, pm10: 450 },
+        },
+      });
       const profile = createMockProfile();
       const severeRoutine = generateDailyRoutine(severeAir, profile);
       expect(severeRoutine.some((r) => r.ruleId === "routine-ventilation-severe")).toBe(true);
 
-      const modAir = createMockAir({ current: { aqi: 120, category: "Moderate", indexName: "NAQI", dominantPollutant: "pm25", pollutants: { pm25: 80, pm10: 120 } } });
+      const modAir = createMockAir({
+        current: {
+          aqi: 120,
+          category: "Moderate",
+          indexName: "NAQI",
+          dominantPollutant: "pm25",
+          pollutants: { pm25: 80, pm10: 120 },
+        },
+      });
       const modRoutine = generateDailyRoutine(modAir, profile);
       expect(modRoutine.some((r) => r.ruleId === "routine-ventilation-clean-window")).toBe(true);
     });
@@ -409,7 +492,15 @@ describe("Decision Engine Modules", () => {
 
   describe("Sustainable Alternatives (Rule 8, 9, 10)", () => {
     it("handles car commute with WFH option on Severe smog days", () => {
-      const severeAir = createMockAir({ current: { aqi: 450, category: "Severe", indexName: "NAQI", dominantPollutant: "pm25", pollutants: { pm25: 300, pm10: 450 } } });
+      const severeAir = createMockAir({
+        current: {
+          aqi: 450,
+          category: "Severe",
+          indexName: "NAQI",
+          dominantPollutant: "pm25",
+          pollutants: { pm25: 300, pm10: 450 },
+        },
+      });
       const carWfhProfile = createMockProfile({
         commute: { mode: "car", kmOneWay: 15, daysPerWeek: 5, canWfh: true },
       });

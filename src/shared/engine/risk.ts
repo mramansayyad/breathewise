@@ -7,10 +7,7 @@ import type { AirSnapshot, HouseholdProfile, PersonalRisk } from "../types.js";
  * - Vulnerable members (under 5, 65+, pregnancy, respiratory, heart condition) increase sensitivity.
  * - Commute profile (two-wheeler, outdoor exposure, daily distance) increases exposure weighting.
  */
-export function calculatePersonalRisk(
-  air: AirSnapshot,
-  profile: HouseholdProfile
-): PersonalRisk {
+export function calculatePersonalRisk(air: AirSnapshot, profile: HouseholdProfile): PersonalRisk {
   const triggers: string[] = [];
   const category = air.current.category.toLowerCase();
 
@@ -33,7 +30,9 @@ export function calculatePersonalRisk(
     triggers.push(`Air quality is Poor / Unhealthy (${air.current.aqi} AQI)`);
   } else if (category.includes("severe") || category.includes("hazardous")) {
     baseScore = 95;
-    triggers.push(`Air quality is Severe (${air.current.aqi} AQI, PM2.5: ${air.current.pollutants.pm25} µg/m³)`);
+    triggers.push(
+      `Air quality is Severe (${air.current.aqi} AQI, PM2.5: ${air.current.pollutants.pm25} µg/m³)`
+    );
   }
 
   // 2. Vulnerability multipliers
@@ -63,10 +62,14 @@ export function calculatePersonalRisk(
   let exposureAdd = 0;
   if (profile.commute.mode === "two-wheeler") {
     exposureAdd += 10;
-    triggers.push(`High direct outdoor exposure mode: Two-wheeler (${profile.commute.kmOneWay} km one-way)`);
+    triggers.push(
+      `High direct outdoor exposure mode: Two-wheeler (${profile.commute.kmOneWay} km one-way)`
+    );
   } else if (profile.commute.mode === "walk" || profile.commute.mode === "cycle") {
     exposureAdd += 12;
-    triggers.push(`Active outdoor commute (${profile.commute.mode}, ${profile.commute.kmOneWay} km)`);
+    triggers.push(
+      `Active outdoor commute (${profile.commute.mode}, ${profile.commute.kmOneWay} km)`
+    );
   } else if (profile.commute.mode === "wfh") {
     exposureAdd -= 8;
     triggers.push("Work from home reduces outdoor transit exposure");

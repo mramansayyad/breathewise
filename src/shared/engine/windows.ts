@@ -36,10 +36,7 @@ export function getLocalHourInTimezone(isoString: string, timezone: string): num
  * - Identifies and explains winter thermal inversions (when mornings are worse than afternoons).
  * - If every daytime window is Very Poor or Severe, advises strictly indoor activities.
  */
-export function findBestOutdoorWindows(
-  air: AirSnapshot,
-  timezone: string
-): CleanestWindow[] {
+export function findBestOutdoorWindows(air: AirSnapshot, timezone: string): CleanestWindow[] {
   if (!air.hourly || air.hourly.length === 0) {
     return [];
   }
@@ -54,9 +51,7 @@ export function findBestOutdoorWindows(
   }));
 
   // 2. Filter points strictly in daylight / active hours: 06:00 to 21:00 local
-  const daytimePoints = pointsWithHour.filter(
-    (pt) => pt.localHour >= 6 && pt.localHour <= 21
-  );
+  const daytimePoints = pointsWithHour.filter((pt) => pt.localHour >= 6 && pt.localHour <= 21);
 
   if (daytimePoints.length === 0) {
     return [];

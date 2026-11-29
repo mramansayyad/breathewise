@@ -45,7 +45,8 @@ describe("Grounding Guard & Anti-Hallucination Verification", () => {
   const plan = generateAssistantPlan(context);
 
   it("extracts numbers accurately from complex text strings", () => {
-    const text = "With PM2.5 at 286.4 ug/m3 and AQI of 382, wearing an N95 reduces exposure by ~88% in 15 mins.";
+    const text =
+      "With PM2.5 at 286.4 ug/m3 and AQI of 382, wearing an N95 reduces exposure by ~88% in 15 mins.";
     const nums = extractNumbersFromText(text);
     expect(nums).toEqual([286.4, 382, 88, 15]);
   });
@@ -59,7 +60,8 @@ describe("Grounding Guard & Anti-Hallucination Verification", () => {
   });
 
   it("rejects hallucinated quantitative claims not present in the plan", () => {
-    const hallucinatedText = "Today's AQI is 382, but your risk is 999 and your purifier cleans 9482 m3/h of ozone!";
+    const hallucinatedText =
+      "Today's AQI is 382, but your risk is 999 and your purifier cleans 9482 m3/h of ozone!";
     const check = verifyGrounding(hallucinatedText, plan, mockAir, mockProfile);
     expect(check.grounded).toBe(false);
     expect(check.unmatchedClaims.length).toBeGreaterThan(0);

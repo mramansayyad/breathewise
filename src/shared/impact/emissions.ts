@@ -125,8 +125,10 @@ export function simulateImpactWhatIf(
     heatingPm = 125.0;
   }
 
-  const totalAvoidedCo2e = Math.round((commuteSavings.avoidedCo2eKgPerWeek + heatingCo2e) * 10) / 10;
-  const totalAvoidedNox = Math.round((commuteSavings.avoidedNoxGramsPerWeek + heatingNox) * 10) / 10;
+  const totalAvoidedCo2e =
+    Math.round((commuteSavings.avoidedCo2eKgPerWeek + heatingCo2e) * 10) / 10;
+  const totalAvoidedNox =
+    Math.round((commuteSavings.avoidedNoxGramsPerWeek + heatingNox) * 10) / 10;
   const totalAvoidedPm = Math.round((commuteSavings.avoidedPmGramsPerWeek + heatingPm) * 10) / 10;
 
   // 3. Exposure reduction calculation
