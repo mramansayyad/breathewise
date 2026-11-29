@@ -1,0 +1,85 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  line-height: 1;
+  letter-spacing: 0.025em;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.md {
+  font-size: var(--font-size-sm);
+  padding: var(--space-2) var(--space-4);
+}
+
+.lg {
+  font-size: var(--font-size-base);
+  padding: var(--space-3) var(--space-5);
+}
+
+/* AQI Categories */
+.good {
+  background-color: var(--color-aqi-good-bg);
+  color: var(--color-aqi-good-text);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.satisfactory {
+  background-color: var(--color-aqi-satisfactory-bg);
+  color: var(--color-aqi-satisfactory-text); /* Dark text for contrast */
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.moderate {
+  background-color: var(--color-aqi-moderate-bg);
+  color: var(--color-aqi-moderate-text);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.poor {
+  background-color: var(--color-aqi-poor-bg);
+  color: var(--color-aqi-poor-text);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.veryPoor {
+  background-color: var(--color-aqi-verypoor-bg);
+  color: var(--color-aqi-verypoor-text);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.severe {
+  background-color: var(--color-aqi-severe-bg);
+  color: var(--color-aqi-severe-text);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Status variants */
+.info {
+  background-color: var(--color-info-bg);
+  color: var(--color-info-text);
+  border-color: var(--color-info-border);
+}
+
+.warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border-color: var(--color-warning-border);
+}
+
+.danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  border-color: var(--color-danger-border);
+}
+
+.success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+  border-color: var(--color-success-border);
+}

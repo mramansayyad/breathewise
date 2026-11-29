@@ -1,0 +1,141 @@
+{
+  "app": {
+    "title": "BreatheWise",
+    "subtitle": "Urban Air Quality & Smog Defense Assistant",
+    "skipToContent": "Skip to main content",
+    "loading": "Loading live air quality data...",
+    "offlineNotice": "Running in offline keyless mode. Core decision engine and recommendations remain fully functional.",
+    "liveDataAttribution": "Live air quality data provided by Open-Meteo & local monitoring stations.",
+    "lastUpdated": "Updated"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "plan": "Today's Plan",
+    "indoor": "Indoor Hacks",
+    "alternatives": "Sustainable Swaps",
+    "impact": "Impact Simulator",
+    "community": "Society Advisory",
+    "settings": "Settings",
+    "chat": "Ask BreatheWise"
+  },
+  "onboarding": {
+    "title": "Welcome to BreatheWise",
+    "description": "Select a profile preset to personalize your winter smog defense plan in under 60 seconds.",
+    "presetToddler": "Family with Toddler",
+    "presetToddlerDesc": "Protects young lungs (<5 yrs) from severe peak smog and avoids ill-fitting infant respirators.",
+    "presetElderly": "Elderly Parents at Home",
+    "presetElderlyDesc": "Prioritizes clean room air, symptom monitoring, and respiratory/cardiovascular defense.",
+    "presetCommuter": "Daily Two-Wheeler Commuter",
+    "presetCommuterDesc": "Calculates direct transit exposure, N95 masking timing, and metro swap emissions savings.",
+    "presetOutdoor": "Outdoor Worker",
+    "presetOutdoorDesc": "Maximizes particulate barrier protection, hydration, and safe indoor recovery windows.",
+    "customSetup": "Customize Profile Details",
+    "startAction": "Generate Today's Smog Defense Plan"
+  },
+  "aqi": {
+    "currentAqi": "Current AQI",
+    "dominant": "Dominant Pollutant",
+    "pm25": "PM2.5",
+    "pm10": "PM10",
+    "no2": "NO2",
+    "o3": "O3",
+    "co": "CO",
+    "so2": "SO2",
+    "hourlyForecast": "24-Hour Smog Forecast",
+    "showTable": "Show as accessible table",
+    "showChart": "Show as visual curve",
+    "good": "Good",
+    "satisfactory": "Satisfactory",
+    "moderate": "Moderate",
+    "poor": "Poor",
+    "veryPoor": "Very Poor",
+    "severe": "Severe",
+    "time": "Time",
+    "level": "Air Level"
+  },
+  "window": {
+    "title": "Cleanest Outdoor Window",
+    "recommendation": "Safest window for errands",
+    "inversionWarning": "Severe morning inversion: AQI peaks between 06:00 and 10:00. Delay outdoor activity until midday.",
+    "stayIndoors": "No safe outdoor window available today. Avoid all non-essential outdoor exertion."
+  },
+  "plan": {
+    "title": "Today's Personalized Smog Defense Plan",
+    "riskLevel": "Household Smog Risk",
+    "whySeeingThis": "Why am I seeing this recommendation?",
+    "triggers": "Triggering conditions",
+    "ruleId": "Rule Reference",
+    "priority": "Priority",
+    "effort": "Effort",
+    "cost": "Cost",
+    "urgentAlerts": "Critical Safety Warnings",
+    "routineActions": "Daily Timeline Actions",
+    "summaryHeading": "Today's Guidance Summary"
+  },
+  "indoor": {
+    "title": "Indoor Air Quality Hacks",
+    "calculatorTitle": "Bedroom Clean Room & Purifier Calculator",
+    "roomArea": "Bedroom Floor Area (sq. meters)",
+    "ceilingHeight": "Ceiling Height (meters)",
+    "purifierCadr": "Purifier CADR (m³/h clean air delivery)",
+    "calculatedAch": "Air Changes per Hour (ACH)",
+    "achTargetMet": "Excellent: Clean room target achieved (ACH ≥ 4.5).",
+    "achTargetNotMet": "Warning: Insufficient air changes (ACH < 4.5). Run purifier on High or add DIY fan filter.",
+    "diyTitle": "Corsi-Rosenthal Box Fan DIY Hack",
+    "diyDesc": "Build a high-flow, low-cost air cleaner using a 20-inch box fan and MERV 13 filters.",
+    "diySteps": "1. Tape 4 MERV 13 furnace filters into a cube. 2. Tape a cardboard bottom. 3. Place box fan on top blowing upwards. 4. Seal edges with duct tape.",
+    "diySafety": "Electrical Safety: Use certified box fans with thermal fuse protection. Never leave running unattended on soft rugs.",
+    "ventilationTitle": "Winter Smog Ventilation Rules",
+    "purgeRule": "Short Purge: Open windows for only 10-15 minutes during the cleanest midday window.",
+    "exhaustRule": "Cooking Exhaust: Always run kitchen exhaust while cooking to vent combustion pollutants.",
+    "combustionWarning": "NEVER seal a room if an unvented coal, wood, or gas heater is running!"
+  },
+  "alternatives": {
+    "title": "Low-Emission Sustainable Alternatives",
+    "transitTitle": "Clean Transit Swaps",
+    "transitDesc": "Shift from private two-wheeler or car to Delhi Metro / public bus on smoggy days.",
+    "cookingTitle": "Clean Cooking & Heating",
+    "cookingDesc": "Replace indoor biomass or kerosene with LPG, PNG, or induction stoves.",
+    "incenseTitle": "Incense & Mosquito Coil Swaps",
+    "incenseDesc": "One mosquito coil emits PM2.5 equivalent to 75-100 cigarettes. Use electric vaporizers or window nets.",
+    "societyTitle": "Community Action",
+    "societyDesc": "Zero waste burning. Report garbage or leaf fires to local municipal hotlines immediately."
+  },
+  "impact": {
+    "title": "Quantified Personal & Community Impact",
+    "simulatorTitle": "Interactive What-If Impact Simulator",
+    "metroDays": "Metro Commute Days per Week",
+    "purifierHours": "Bedroom Purifier Run Hours / Day",
+    "fuelSwap": "Swap Combustion Heating for Clean Electric",
+    "exposureReduction": "Inhaled PM2.5 Dose Reduction",
+    "co2eAvoided": "Avoided CO2e Emissions / Week",
+    "noxAvoided": "Avoided Toxic NOx Emissions / Week",
+    "explanation": "Scientific Impact Explanation",
+    "ledgerTitle": "Your Household's Weekly Protection Ledger"
+  },
+  "community": {
+    "title": "Housing Society & Neighborhood Smog Advisory",
+    "generateNotice": "Generate Notice for Resident Welfare Association (RWA)",
+    "copyNotice": "Copy Advisory to Clipboard",
+    "copied": "Copied to Clipboard!",
+    "shareNotice": "Share via WhatsApp / Social",
+    "noticePreview": "Notice Preview",
+    "customNotice": "Notice for {societyName}"
+  },
+  "chat": {
+    "title": "Ask BreatheWise",
+    "suggested": "Suggested Questions",
+    "placeholder": "Ask a question about smog protection...",
+    "send": "Send",
+    "streaming": "Generating answer..."
+  },
+  "settings": {
+    "title": "Accessibility & Preferences",
+    "language": "Language / भाषा",
+    "highContrast": "High Contrast Mode",
+    "highContrastDesc": "Increases contrast borders and text readability for bright sunlight or low-vision users.",
+    "fontSize": "Text Size Scaling",
+    "deleteData": "Reset Profile & Clear Data",
+    "dataCleared": "Local profile data cleared."
+  }
+}

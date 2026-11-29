@@ -114,7 +114,9 @@ describe("Server Core Services & Utilities Unit Tests", () => {
 
     it("rejects invalid URLs and non-whitelisted hosts for SSRF prevention", async () => {
       await expect(fetchJson("not-a-url")).rejects.toThrow("Invalid URL provided");
-      await expect(fetchJson("https://evil-attacker.com/data")).rejects.toThrow("Forbidden external host");
+      await expect(fetchJson("https://evil-attacker.com/data")).rejects.toThrow(
+        "Forbidden external host"
+      );
     });
 
     it("fetches JSON successfully from allowed host", async () => {
@@ -124,7 +126,9 @@ describe("Server Core Services & Utilities Unit Tests", () => {
       });
       vi.stubGlobal("fetch", mockFetch);
 
-      const res = await fetchJson<{ status: string }>("https://air-quality-api.open-meteo.com/v1/air-quality");
+      const res = await fetchJson<{ status: string }>(
+        "https://air-quality-api.open-meteo.com/v1/air-quality"
+      );
       expect(res.status).toBe("success");
       expect(mockFetch).toHaveBeenCalledTimes(1);
     });
@@ -138,7 +142,10 @@ describe("Server Core Services & Utilities Unit Tests", () => {
       vi.stubGlobal("fetch", mockFetch);
 
       await expect(
-        fetchJson("https://air-quality-api.open-meteo.com/v1/air-quality", { retries: 1, timeoutMs: 1000 })
+        fetchJson("https://air-quality-api.open-meteo.com/v1/air-quality", {
+          retries: 1,
+          timeoutMs: 1000,
+        })
       ).rejects.toThrow(AppError);
 
       expect(mockFetch).toHaveBeenCalledTimes(2);
@@ -151,7 +158,10 @@ describe("Server Core Services & Utilities Unit Tests", () => {
       vi.stubGlobal("fetch", mockFetch);
 
       await expect(
-        fetchJson("https://air-quality-api.open-meteo.com/v1/air-quality", { retries: 0, timeoutMs: 100 })
+        fetchJson("https://air-quality-api.open-meteo.com/v1/air-quality", {
+          retries: 0,
+          timeoutMs: 100,
+        })
       ).rejects.toThrow("timed out");
     });
   });
@@ -279,12 +289,89 @@ describe("Server Core Services & Utilities Unit Tests", () => {
       expect(snapshot.healthRecommendations).toBeDefined();
     });
 
+    it("GoogleAirQualityProvider handles optional pollutants and forecast failure with synthesis", async () => {
+      const provider = new GoogleAirQualityProvider("test-key");
+
+      const mockFetch = vi.fn().mockImplementation((url: string) => {
+        if (url.includes("currentConditions:lookup")) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({
+              indexes: [],
+              pollutants: [
+                { code: "pm25", concentration: { value: 160 } },
+                { code: "pm10", concentration: { value: 280 } },
+                { code: "no2", concentration: { value: 55 } },
+                { code: "o3", concentration: { value: 35 } },
+                { code: "so2", concentration: { value: 15 } },
+                { code: "co", concentration: { value: 1200 } },
+              ],
+            }),
+          });
+        }
+        // Forecast fails
+        return Promise.reject(new Error("Forecast 404"));
+      });
+      vi.stubGlobal("fetch", mockFetch);
+
+      const snapshot = await provider.getAirQuality(28.61, 77.23);
+      expect(snapshot.source).toBe("google");
+      expect(snapshot.current.pollutants.no2).toBe(55);
+      expect(snapshot.current.pollutants.o3).toBe(35);
+      expect(snapshot.current.pollutants.so2).toBe(15);
+      expect(snapshot.current.pollutants.co).toBe(1200);
+      expect(snapshot.hourly.length).toBe(24);
+    });
+
     it("OpenMeteoAirQualityProvider throws error when API network fails", async () => {
       const provider = new OpenMeteoAirQualityProvider();
       const mockFetch = vi.fn().mockRejectedValue(new Error("Connection refused"));
       vi.stubGlobal("fetch", mockFetch);
 
       await expect(provider.getAirQuality(28.61, 77.23)).rejects.toThrow();
+    });
+
+    it("OpenMeteoAirQualityProvider maps pollutants and synthesizes hourly points when < 24 returned", async () => {
+      const provider = new OpenMeteoAirQualityProvider();
+      const mockFetch = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          current: {
+            time: "2026-11-29T10:00:00Z",
+            pm2_5: 185.4,
+            pm10: 290.2,
+            nitrogen_dioxide: 65.2,
+            ozone: 38.5,
+            sulphur_dioxide: 18.2,
+            carbon_monoxide: 1250,
+            us_aqi: 235,
+          },
+          hourly: {
+            time: ["2026-11-29T10:00:00Z"], // Only 1 point (< 24)
+            pm2_5: [185.4],
+          },
+        }),
+      });
+      vi.stubGlobal("fetch", mockFetch);
+
+      const snapshot = await provider.getAirQuality(28.61, 77.23);
+      expect(snapshot.source).toBe("open-meteo");
+      expect(snapshot.current.pollutants.no2).toBe(65.2);
+      expect(snapshot.current.pollutants.o3).toBe(38.5);
+      expect(snapshot.current.pollutants.so2).toBe(18.2);
+      expect(snapshot.current.pollutants.co).toBe(1250);
+      expect(snapshot.hourly.length).toBeGreaterThanOrEqual(24);
+    });
+
+    it("FixtureAirQualityProvider returns in-memory fallback on read error", async () => {
+      const provider = new FixtureAirQualityProvider();
+      // Stub getFixturePath to a non-existent path
+      (provider as unknown as { getFixturePath: () => string }).getFixturePath = () =>
+        "non-existent-fixture.json";
+
+      const fallback = await provider.getAirQuality(28.61, 77.23);
+      expect(fallback.source).toBe("fixture");
+      expect(fallback.location.name).toBe("Offline Region");
     });
   });
 
@@ -301,7 +388,10 @@ describe("Server Core Services & Utilities Unit Tests", () => {
         mockRes as unknown as import("express").Response,
         next
       );
-      expect(mockRes.setHeader).toHaveBeenCalledWith("Cache-Control", "public, max-age=31536000, immutable");
+      expect(mockRes.setHeader).toHaveBeenCalledWith(
+        "Cache-Control",
+        "public, max-age=31536000, immutable"
+      );
 
       // HTML asset
       const htmlRes = {
@@ -322,11 +412,21 @@ describe("Server Core Services & Utilities Unit Tests", () => {
       const { generateAssistantPlan } = await import("@shared/engine/index.js");
       const plan = generateAssistantPlan(mockContext);
 
-      const enRes = await geminiService.generateNarrative(plan, mockContext.air, mockContext.profile, "en");
+      const enRes = await geminiService.generateNarrative(
+        plan,
+        mockContext.air,
+        mockContext.profile,
+        "en"
+      );
       expect(enRes.aiUsed).toBe(false);
       expect(enRes.narrative.summary).toBeDefined();
 
-      const hiRes = await geminiService.generateNarrative(plan, mockContext.air, mockContext.profile, "hi");
+      const hiRes = await geminiService.generateNarrative(
+        plan,
+        mockContext.air,
+        mockContext.profile,
+        "hi"
+      );
       expect(hiRes.aiUsed).toBe(false);
       expect(hiRes.narrative.summary).toContain("वायु");
     });
@@ -334,12 +434,8 @@ describe("Server Core Services & Utilities Unit Tests", () => {
     it("streams chat answers in keyless mode", async () => {
       const { geminiService } = await import("./services/ai/gemini.js");
       const chunks: string[] = [];
-      await geminiService.streamChat(
-        "q-purifier-optimal",
-        [],
-        mockContext,
-        "en",
-        (chunk) => chunks.push(chunk)
+      await geminiService.streamChat("q-purifier-optimal", [], mockContext, "en", (chunk) =>
+        chunks.push(chunk)
       );
       expect(chunks.length).toBeGreaterThan(0);
       expect(chunks.join("")).toContain("purifier");
@@ -365,7 +461,11 @@ describe("Server Core Services & Utilities Unit Tests", () => {
   describe("Error Handler Middleware", () => {
     it("handles non-AppError with 500 status", async () => {
       const { errorHandler } = await import("./middleware/errorHandler.js");
-      const mockReq = { headers: {}, originalUrl: "/test", method: "GET" } as unknown as import("express").Request;
+      const mockReq = {
+        headers: {},
+        originalUrl: "/test",
+        method: "GET",
+      } as unknown as import("express").Request;
       const jsonSpy = vi.fn();
       const mockRes = {
         status: vi.fn().mockReturnValue({ json: jsonSpy }),
