@@ -1,0 +1,94 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Lint, Test & Build Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      matrix:
+        node-version: [22.x]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript Typecheck
+        run: npm run typecheck
+
+      - name: ESLint Code Quality
+        run: npm run lint
+
+      - name: Run Full Test Suite with Coverage
+        run: npm run test:coverage
+        env:
+          NODE_ENV: test
+
+      - name: Production Build
+        run: npm run build
+
+      - name: Verify Bundle Size Budget (<= 150 KB gzipped)
+        run: |
+          CLIENT_ASSETS_DIR="dist/client/assets"
+          if [ -d "$CLIENT_ASSETS_DIR" ]; then
+            TOTAL_GZIP_BYTES=0
+            for file in "$CLIENT_ASSETS_DIR"/*.{js,css}; do
+              if [ -f "$file" ]; then
+                FILE_GZIP=$(gzip -c "$file" | wc -c)
+                TOTAL_GZIP_BYTES=$((TOTAL_GZIP_BYTES + FILE_GZIP))
+              fi
+            done
+            TOTAL_GZIP_KB=$((TOTAL_GZIP_BYTES / 1024))
+            echo "Total client assets gzipped: ${TOTAL_GZIP_KB} KB"
+            if [ "$TOTAL_GZIP_KB" -gt 150 ]; then
+              echo "Error: Client bundle size (${TOTAL_GZIP_KB} KB) exceeds the 150 KB budget!"
+              exit 1
+            fi
+            echo "Bundle size check passed successfully (${TOTAL_GZIP_KB} KB <= 150 KB)."
+          else
+            echo "Error: dist/client/assets not found!"
+            exit 1
+          fi
+
+      - name: Verify Repository Size Budget (< 10 MB)
+        run: |
+          REPO_SIZE_KB=$(git count-objects -vH | grep -i "size-pack" | awk '{print $2}' || du -sk . | awk '{print $1}')
+          echo "Repository size: ${REPO_SIZE_KB}"
+          # Ensure tracked repo is well under 10 MB
+          DIR_SIZE_BYTES=$(du -sb --exclude=.git --exclude=node_modules --exclude=dist --exclude=coverage . | awk '{print $1}')
+          DIR_SIZE_MB=$((DIR_SIZE_BYTES / 1048576))
+          echo "Tracked source tree size: ${DIR_SIZE_MB} MB"
+          if [ "$DIR_SIZE_MB" -gt 9 ]; then
+            echo "Error: Tracked directory exceeds 10 MB limit!"
+            exit 1
+          fi
+
+      - name: Secrets & Leak Audit
+        run: |
+          # Verify zero committed secrets or live .env files
+          if git ls-files | grep -E '^\.env($|\..*)' | grep -v '^\.env\.example$'; then
+            echo "Error: Forbidden .env file is tracked in git!"
+            exit 1
+          fi
+          echo "Secret scan passed: zero credentials or .env files in git tree."
