@@ -49,7 +49,24 @@ type ActiveTab =
 export function App(): React.JSX.Element {
   const { language, setLanguage, t } = useI18n();
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>("dashboard");
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
+    if (typeof window !== "undefined") {
+      const paramTab = new URLSearchParams(window.location.search).get("tab");
+      const validTabs: ActiveTab[] = [
+        "dashboard",
+        "plan",
+        "indoor",
+        "alternatives",
+        "impact",
+        "community",
+        "settings",
+      ];
+      if (paramTab && validTabs.includes(paramTab as ActiveTab)) {
+        return paramTab as ActiveTab;
+      }
+    }
+    return "dashboard";
+  });
   const [profile, setProfile] = useState<HouseholdProfile>(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem(STORAGE_PROFILE_KEY);
@@ -78,11 +95,19 @@ export function App(): React.JSX.Element {
   const [isSearchingCity, setIsSearchingCity] = useState<boolean>(false);
   const [showOnboarding, setShowOnboarding] = useState<boolean>(() => {
     if (typeof window !== "undefined") {
+      const searchParams = new URLSearchParams(window.location.search);
+      if (searchParams.get("tab") === "onboarding") return true;
+      if (searchParams.has("tab")) return false;
       return !localStorage.getItem(STORAGE_PROFILE_KEY);
     }
     return false;
   });
-  const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
+  const [isChatOpen, setIsChatOpen] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      return new URLSearchParams(window.location.search).get("chat") === "open";
+    }
+    return false;
+  });
   const [narrative, setNarrative] = useState<AiPlanNarrative | undefined>(undefined);
 
   // Synchronous client-side decision plan generation

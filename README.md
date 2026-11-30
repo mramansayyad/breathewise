@@ -2,7 +2,9 @@
 
 > **A GenAI-powered environmental health assistant engineered for families and communities facing severe winter smog and urban air pollution.**
 
-[![CI Pipeline](https://github.com/breathewise/breathewise/actions/workflows/ci.yml/badge.svg)](https://github.com/breathewise/breathewise/actions)
+[![CI Pipeline](https://github.com/mramansayyad/breathewise/actions/workflows/ci.yml/badge.svg)](https://github.com/mramansayyad/breathewise/actions)
+[![Deploy to GitHub Pages](https://github.com/mramansayyad/breathewise/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/mramansayyad/breathewise/actions)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success.svg)](https://mramansayyad.github.io/breathewise/)
 [![TypeScript Strict](https://img.shields.io/badge/TypeScript-5.8%20Strict-blue.svg)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG%202.2%20AA-success.svg)](https://www.w3.org/WAI/standards-guidelines/wcag/)
@@ -21,6 +23,30 @@ Winter across northern India and industrial urban valleys globally brings severe
 3. **P3: Sustainable Alternatives** — Low-emission transit shifts (Delhi Metro / public transit), clean heating swaps, and non-toxic mosquito protection.
 4. **P4: Tailoring to Location & Lifestyle** — Real-time air quality snapshots, 24-hour forecast curves, and 4 one-tap household presets (Toddler, Elderly, Commuter, Outdoor Worker) in English and हिन्दी.
 5. **P5: Direct Quantified Impact** — Interactive client-side what-if simulator calculating exact personal inhaled PM2.5 dose reduction (%) alongside avoided weekly CO2e and toxic NOx emissions.
+
+---
+
+## 📸 Visual Tour & Application Screenshots
+
+| Live Air Quality & Forecast (P4) | Personalized Smog Defense Plan (P1) |
+| :---: | :---: |
+| ![Live AQI Dashboard](docs/screenshots/02-dashboard.webp) | ![Personalized Smog Plan](docs/screenshots/03-plan.webp) |
+| *Real-time AQI 371 (Very Poor), CPCB breakpoints, cleanest outdoor window, and 24-h forecast curve.* | *Actionable timeline with household risk score (98/100) and transparent "Why am I seeing this?" disclosures.* |
+
+| Indoor Air Hacks & ACH Calculator (P2) | Sustainable Alternatives & Swaps (P3) |
+| :---: | :---: |
+| ![Indoor ACH Sizing](docs/screenshots/04-indoor.webp) | ![Clean Commute & Fuel Swaps](docs/screenshots/05-alternatives.webp) |
+| *Dynamic ACH calculator (5.6 ACH clean-room target) and step-by-step Corsi-Rosenthal DIY box fan guide.* | *Quantified shifts: Delhi Metro modal shift (~15.4 kg CO2e saved), induction cooking, and safe heating.* |
+
+| Direct Physical Impact Simulator (P5) | Grounded AI Assistant & Drawer (P1–P5) |
+| :---: | :---: |
+| ![Impact Simulator](docs/screenshots/06-impact.webp) | ![Ask BreatheWise Chat Drawer](docs/screenshots/07-chat.webp) |
+| *Client-side physics what-if math: inhaled PM2.5 dose reduction %, avoided weekly CO2e and toxic NOx.* | *SSE-streamed Gemini responses with strict Grounding Guard and offline deterministic question chips.* |
+
+| One-Tap Household Onboarding (P4) |
+| :---: |
+| ![Household Onboarding Presets](docs/screenshots/01-onboarding.webp) |
+| *4 tailored family presets (Toddler, Elderly, Commuter, Outdoor Worker) with zero health data sent to server.* |
 
 ---
 
