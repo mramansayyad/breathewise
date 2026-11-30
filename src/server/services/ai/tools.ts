@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { Type } from "@google/genai";
-import type { UserContext } from "@shared/types.js";
-import { generateAssistantPlan } from "@shared/engine/index.js";
-import { simulateImpactWhatIf } from "@shared/impact/emissions.js";
+import type { UserContext } from "../../../shared/types.js";
+import { generateAssistantPlan } from "../../../shared/engine/index.js";
+import { simulateImpactWhatIf } from "../../../shared/impact/emissions.js";
 
 // Tool schemas for validation
 export const GetBestWindowArgsSchema = z.object({

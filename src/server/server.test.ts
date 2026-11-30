@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import request from "supertest";
 import { createApp } from "./app.js";
-import type { UserContext } from "@shared/types.js";
+import type { UserContext } from "../shared/types.js";
 
 const app = createApp();
 

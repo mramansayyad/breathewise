@@ -1,4 +1,4 @@
-import type { AirSnapshot } from "@shared/types.js";
+import type { AirSnapshot } from "../../../shared/types.js";
 import { config } from "../../config.js";
 import { globalCache } from "../../lib/ttlCache.js";
 import { logger } from "../../lib/logger.js";

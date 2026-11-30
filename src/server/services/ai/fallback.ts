@@ -1,5 +1,5 @@
-import type { UserContext } from "@shared/types.js";
-import { generateAssistantPlan } from "@shared/engine/index.js";
+import type { UserContext } from "../../../shared/types.js";
+import { generateAssistantPlan } from "../../../shared/engine/index.js";
 
 export interface SuggestedQuestion {
   id: string;

@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { AirSnapshot } from "@shared/types.js";
-import { AirSnapshotSchema } from "@shared/schemas.js";
+import type { AirSnapshot } from "../../../shared/types.js";
+import { AirSnapshotSchema } from "../../../shared/schemas.js";
 import type { AirQualityProvider } from "./types.js";
 import { logger } from "../../lib/logger.js";
 

@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
-import { UserContextSchema } from "@shared/schemas.js";
-import { generateAssistantPlan } from "@shared/engine/index.js";
+import { UserContextSchema } from "../../shared/schemas.js";
+import { generateAssistantPlan } from "../../shared/engine/index.js";
 import { geminiService } from "../services/ai/gemini.js";
 import { airQualityService } from "../services/air/index.js";
 import { AppError } from "../lib/errors.js";

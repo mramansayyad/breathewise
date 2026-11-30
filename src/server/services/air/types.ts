@@ -1,4 +1,4 @@
-import type { AirSnapshot } from "@shared/types.js";
+import type { AirSnapshot } from "../../../shared/types.js";
 
 export interface AirQualityProvider {
   readonly name: string;

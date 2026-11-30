@@ -9,7 +9,7 @@ import { FixtureAirQualityProvider } from "./services/air/fixture.js";
 import { GoogleAirQualityProvider } from "./services/air/google.js";
 import { OpenMeteoAirQualityProvider } from "./services/air/openMeteo.js";
 import { staticAssetCacheMiddleware } from "./middleware/cacheHeaders.js";
-import type { UserContext } from "@shared/types.js";
+import type { UserContext } from "../shared/types.js";
 
 const mockContext: UserContext = {
   air: {
@@ -409,7 +409,7 @@ describe("Server Core Services & Utilities Unit Tests", () => {
   describe("GeminiService Keyless Mode Execution", () => {
     it("generates deterministic narrative in en and hi via GeminiService", async () => {
       const { geminiService } = await import("./services/ai/gemini.js");
-      const { generateAssistantPlan } = await import("@shared/engine/index.js");
+      const { generateAssistantPlan } = await import("../shared/engine/index.js");
       const plan = generateAssistantPlan(mockContext);
 
       const enRes = await geminiService.generateNarrative(

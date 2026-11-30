@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { GeminiService } from "./gemini.js";
 import { globalCache } from "../../lib/ttlCache.js";
-import type { AssistantPlan, AirSnapshot, HouseholdProfile, UserContext } from "@shared/types.js";
+import type { AssistantPlan, AirSnapshot, HouseholdProfile, UserContext } from "../../../shared/types.js";
 
 const mockAir: AirSnapshot = {
   location: { lat: 28.61, lng: 77.23, name: "Delhi", timezone: "Asia/Kolkata" },

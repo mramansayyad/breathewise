@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { ChatRequestSchema } from "@shared/schemas.js";
+import { ChatRequestSchema } from "../../shared/schemas.js";
 import { geminiService } from "../services/ai/gemini.js";
 import { AppError } from "../lib/errors.js";
 

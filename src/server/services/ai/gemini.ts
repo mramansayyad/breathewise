@@ -9,8 +9,8 @@ import type {
   AiPlanNarrative,
   UserContext,
   ChatTurn,
-} from "@shared/types.js";
-import { verifyGrounding, generateDeterministicNarrative } from "@shared/grounding.js";
+} from "../../../shared/types.js";
+import { verifyGrounding, generateDeterministicNarrative } from "../../../shared/grounding.js";
 import { BREATHEWISE_SYSTEM_INSTRUCTION, PLAN_NARRATIVE_PROMPT } from "./prompts.js";
 import { GEMINI_TOOLS, executeToolCall } from "./tools.js";
 import { getDeterministicAnswer, SUGGESTED_QUESTIONS } from "./fallback.js";

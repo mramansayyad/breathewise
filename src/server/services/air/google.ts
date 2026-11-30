@@ -1,6 +1,6 @@
-import type { AirSnapshot, HourlyPoint } from "@shared/types.js";
-import { computeAqi } from "@shared/aqi/breakpoints.js";
-import { AirSnapshotSchema } from "@shared/schemas.js";
+import type { AirSnapshot, HourlyPoint } from "../../../shared/types.js";
+import { computeAqi } from "../../../shared/aqi/breakpoints.js";
+import { AirSnapshotSchema } from "../../../shared/schemas.js";
 import type { AirQualityProvider } from "./types.js";
 import { fetchJson } from "../../lib/fetchJson.js";
 import { logger } from "../../lib/logger.js";
