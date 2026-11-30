@@ -67,12 +67,22 @@ export function createApp(): Express {
   app.use("/api/plan", sensitiveEndpointLimiter, planRouter);
   app.use("/api/chat", sensitiveEndpointLimiter, chatRouter);
 
+  // 404 for unmatched /api routes
+  app.all("/api/{*splat}", (_req, res) => {
+    res.status(404).json({ error: { code: "NOT_FOUND", message: "API endpoint not found" } });
+  });
+
   // Static Client Serving (Production / Cloud Run)
-  const clientDistPath = path.resolve(__dirname, "../../client");
-  if (fs.existsSync(clientDistPath)) {
+  const candidatePaths = [
+    path.resolve(__dirname, "../client"),
+    path.resolve(process.cwd(), "dist/client"),
+  ];
+  const clientDistPath = candidatePaths.find((p) => fs.existsSync(p));
+
+  if (clientDistPath) {
     app.use(staticAssetCacheMiddleware);
     app.use(express.static(clientDistPath, { index: false }));
-    app.get("*", (_req, res) => {
+    app.get("{/*splat}", (_req, res) => {
       res.setHeader("Cache-Control", "no-cache");
       res.sendFile(path.join(clientDistPath, "index.html"));
     });
