@@ -14,6 +14,7 @@ export * from "./routine.js";
 export * from "./indoor.js";
 export * from "./alternatives.js";
 export * from "./rules.js";
+export * from "./chatFallback.js";
 
 /**
  * Pure master decision engine entry point.

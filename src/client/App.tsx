@@ -7,6 +7,8 @@ import type {
   UserContext,
 } from "@shared/types.js";
 import { generateAssistantPlan } from "@shared/engine/index.js";
+import { computeAqi } from "@shared/aqi/breakpoints.js";
+import { generateDeterministicNarrative } from "@shared/grounding.js";
 import { SkipLink } from "./components/SkipLink.js";
 import { Button } from "./components/Button.js";
 import { OnboardingModal, PRESET_PROFILES } from "./features/onboarding/OnboardingModal.js";
@@ -98,7 +100,7 @@ export function App(): React.JSX.Element {
     return generateAssistantPlan(userContext);
   }, [userContext]);
 
-  // Load air quality from server API
+  // Load air quality from server API with keyless CORS Open-Meteo fallback for static hosting
   const fetchLiveAir = useCallback(async (lat: number, lng: number): Promise<void> => {
     try {
       const res = await fetch(`/api/air?lat=${lat}&lng=${lng}`);
@@ -106,14 +108,59 @@ export function App(): React.JSX.Element {
         const json = await res.json();
         if (json.data) {
           setAir(json.data);
+          return;
         }
       }
     } catch {
-      // Retain offline fixture snapshot
+      // Server endpoint not reachable (e.g. static hosting)
+    }
+
+    // Direct keyless client-side fallback via Open-Meteo CORS API
+    try {
+      const omUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lng}&current=pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone&hourly=pm2_5,pm10,us_aqi&timezone=auto`;
+      const res = await fetch(omUrl);
+      if (res.ok) {
+        const om = await res.json();
+        const currentPm25 = Number(om.current?.pm2_5 ?? 150);
+        const currentPm10 = Number(om.current?.pm10 ?? 220);
+        const aqiResult = computeAqi(currentPm25, lat, lng);
+        const hourlyTimes = (om.hourly?.time ?? []) as string[];
+        const hourlyPm25 = (om.hourly?.pm2_5 ?? []) as number[];
+        const hourly = hourlyTimes.slice(0, 24).map((t: string, i: number) => {
+          const p = hourlyPm25[i] ?? currentPm25;
+          return {
+            time: t,
+            pm25: Math.round(p),
+            aqi: computeAqi(p, lat, lng).aqi,
+          };
+        });
+        setAir((prev) => ({
+          location: { lat, lng, name: prev.location.name, timezone: (om.timezone as string) ?? "Asia/Kolkata" },
+          current: {
+            aqi: aqiResult.aqi,
+            category: aqiResult.category,
+            indexName: "India NAQI",
+            dominantPollutant: "pm25",
+            pollutants: {
+              pm25: currentPm25,
+              pm10: currentPm10,
+              no2: om.current?.nitrogen_dioxide ? Number(om.current.nitrogen_dioxide) : undefined,
+              o3: om.current?.ozone ? Number(om.current.ozone) : undefined,
+              co: om.current?.carbon_monoxide ? Number(om.current.carbon_monoxide) : undefined,
+              so2: om.current?.sulphur_dioxide ? Number(om.current.sulphur_dioxide) : undefined,
+            },
+          },
+          hourly,
+          source: "open-meteo",
+          fetchedAt: new Date().toISOString(),
+        }));
+      }
+    } catch {
+      // Retain existing snapshot
     }
   }, []);
 
-  // Request narrative from server
+  // Request narrative from server or synthesize client-side
   const fetchServerPlanNarrative = useCallback(
     async (ctx: UserContext, lang: Language): Promise<void> => {
       try {
@@ -126,11 +173,17 @@ export function App(): React.JSX.Element {
           const json = await res.json();
           if (json.narrative) {
             setNarrative(json.narrative);
+            return;
           }
         }
       } catch {
         // Fallback
       }
+
+      // Generate client-side deterministic narrative
+      const clientPlan = generateAssistantPlan(ctx);
+      const detNarrative = generateDeterministicNarrative(clientPlan, ctx.air, ctx.profile, lang);
+      setNarrative(detNarrative);
     },
     []
   );
@@ -165,6 +218,44 @@ export function App(): React.JSX.Element {
           const match = results[0];
           await fetchLiveAir(match.lat, match.lng);
           setCitySearch("");
+          return;
+        }
+      }
+    } catch {
+      // Server endpoint not reachable
+    }
+
+    // Direct keyless client-side geocoding fallback via Open-Meteo
+    try {
+      const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`;
+      const res = await fetch(geoUrl);
+      if (res.ok) {
+        const geoJson = await res.json();
+        const results = (geoJson.results ?? []) as {
+          name: string;
+          admin1?: string;
+          country?: string;
+          latitude: number;
+          longitude: number;
+          timezone?: string;
+        }[];
+        if (results.length > 0) {
+          const match = results[0];
+          if (match) {
+            const displayName = [match.name, match.admin1, match.country].filter(Boolean).join(", ");
+            setAir((prev) => ({
+              ...prev,
+              location: {
+                ...prev.location,
+                lat: match.latitude,
+                lng: match.longitude,
+                name: displayName,
+                timezone: match.timezone ?? prev.location.timezone,
+              },
+            }));
+            await fetchLiveAir(match.latitude, match.longitude);
+            setCitySearch("");
+          }
         }
       }
     } catch {

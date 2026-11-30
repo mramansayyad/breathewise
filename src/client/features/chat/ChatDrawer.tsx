@@ -1,41 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import type { UserContext, ChatTurn } from "@shared/types.js";
+import { SUGGESTED_QUESTIONS, getDeterministicAnswer } from "@shared/engine/chatFallback.js";
 import { Button } from "../../components/Button.js";
 import { useI18n } from "../../i18n/index.js";
 import styles from "./ChatDrawer.module.css";
-
-const SUGGESTED_QUESTIONS = [
-  {
-    id: "q-best-window",
-    question: "When is the safest time for outdoor errands today?",
-    questionHi: "आज बाहर जाने के लिए सबसे सुरक्षित समय कौन सा है?",
-  },
-  {
-    id: "q-purifier-optimal",
-    question: "How should I run my bedroom purifier tonight?",
-    questionHi: "आज रात बेडरूम प्यूरीफायर को कैसे चलाना चाहिए?",
-  },
-  {
-    id: "q-child-safety",
-    question: "Is it safe for my child to play outdoors this morning?",
-    questionHi: "क्या आज सुबह बच्चे को बाहर खेलने भेजना सुरक्षित है?",
-  },
-  {
-    id: "q-mask-guidance",
-    question: "Which mask should our family wear today?",
-    questionHi: "आज हमारे परिवार को कौन सा मास्क पहनना चाहिए?",
-  },
-  {
-    id: "q-metro-impact",
-    question: "How much exposure and emissions do I save by taking the metro?",
-    questionHi: "मेट्रो से यात्रा करने पर कितना प्रदूषण और उत्सर्जन कम होगा?",
-  },
-  {
-    id: "q-inversion-myth",
-    question: "Why is air pollution worse in the morning during winter?",
-    questionHi: "सर्दियों में सुबह के समय वायु प्रदूषण अधिक क्यों होता है?",
-  },
-];
 
 export interface ChatDrawerProps {
   isOpen: boolean;
@@ -157,14 +125,19 @@ export function ChatDrawer({
         }
       }
     } catch {
+      // Find matching question ID or provide deterministic answer based on context
+      const matchedQ = SUGGESTED_QUESTIONS.find(
+        (q) =>
+          q.question.toLowerCase() === trimmed.toLowerCase() ||
+          q.questionHi.toLowerCase() === trimmed.toLowerCase() ||
+          trimmed.toLowerCase().includes(q.id)
+      );
+      const answer = getDeterministicAnswer(matchedQ?.id ?? "general", context, language);
       setMessages([
         ...newHistory,
         {
           role: "assistant",
-          content:
-            language === "hi"
-              ? "क्षमा करें, प्रतिक्रिया प्राप्त करने में असमर्थ। कृपया पुनः प्रयास करें।"
-              : "Unable to complete response. Please verify network connection and retry.",
+          content: answer,
         },
       ]);
     } finally {
